@@ -26,6 +26,10 @@ jobs:
     uses: KhaosSystems/unreal-actions/.github/workflows/plugin.yml@v1
     permissions:
       contents: write # releases and badges
+      # Unused here, but unreal-actions' release-please job asks for them, and a run does not start
+      # unless the caller grants every permission a called job asks for.
+      issues: write
+      pull-requests: write
     with:
       engine-versions: '["5.8"]'
       release: ${{ inputs.release == true }}
